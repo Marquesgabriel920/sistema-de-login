@@ -1,0 +1,224 @@
+:root {
+    --bg-top: #eef7ff;
+    --bg-bottom: #fff3e8;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --card-border: rgba(147, 197, 253, 0.45);
+    --text-main: #13253f;
+    --text-soft: #516178;
+    --input-bg: #f8fbff;
+    --input-border: #cddff7;
+    --input-focus: #1492ff;
+    --button-start: #0f7ef0;
+    --button-end: #2b5fd9;
+    --danger: #b91c1c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    font-family: "Poppins", "Nunito Sans", "Helvetica Neue", sans-serif;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at 8% 15%, rgba(56, 189, 248, 0.22), transparent 34%),
+        radial-gradient(circle at 92% 80%, rgba(251, 146, 60, 0.2), transparent 36%),
+        linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+}
+
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+    filter: blur(2px);
+    animation: floatBlob 9s ease-in-out infinite;
+}
+
+body::before {
+    width: 280px;
+    height: 280px;
+    top: -110px;
+    right: -80px;
+    background: rgba(14, 165, 233, 0.18);
+}
+
+body::after {
+    width: 220px;
+    height: 220px;
+    bottom: -80px;
+    left: -60px;
+    background: rgba(251, 146, 60, 0.18);
+    animation-delay: -3s;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 24px;
+    border-radius: 18px;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 24px 40px rgba(15, 23, 42, 0.14);
+    position: relative;
+    z-index: 1;
+    animation: cardIn 0.55s ease both;
+}
+
+h1 {
+    margin: 0 0 20px;
+    text-align: center;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+}
+
+p {
+    margin: 14px 0 0;
+    text-align: center;
+    color: var(--text-soft);
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+form > * {
+    animation: revealUp 0.5s ease both;
+}
+
+form > *:nth-child(1) { animation-delay: 0.05s; }
+form > *:nth-child(2) { animation-delay: 0.1s; }
+form > *:nth-child(3) { animation-delay: 0.15s; }
+form > *:nth-child(4) { animation-delay: 0.2s; }
+form > *:nth-child(5) { animation-delay: 0.25s; }
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    background: var(--input-bg);
+    color: var(--text-main);
+    font-size: 16px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+input::placeholder {
+    color: #7b8ca7;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 4px rgba(20, 146, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--button-start), var(--button-end));
+    box-shadow: 0 12px 20px rgba(37, 99, 235, 0.26);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 24px rgba(37, 99, 235, 0.3);
+    filter: saturate(1.08);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+a {
+    color: #0f66c7;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+a:hover {
+    color: #0b539f;
+    border-bottom-color: currentColor;
+}
+
+#usuarioLogado {
+    font-weight: 700;
+    color: #0f66c7;
+}
+
+#loginMensagem,
+#cadastroMensagem {
+    margin-top: 12px;
+    min-height: 24px;
+    color: var(--danger);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes revealUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatBlob {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+    }
+    50% {
+        transform: translateY(14px) translateX(-10px);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 14px;
+    }
+
+    .container {
+        padding: 24px 18px;
+        border-radius: 14px;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+}
+
